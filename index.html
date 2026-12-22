@@ -50,14 +50,51 @@
       transition: transform 1s cubic-bezier(.77, 0, .18, 1), visibility 1s;
     }
 
+    #fireworks {
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
     .intro.is-open {
       transform: translateY(-100%);
       visibility: hidden;
     }
 
     .intro-inner {
+      position: relative;
+      z-index: 2;
       text-align: center;
       animation: introRise 1.2s .2s both cubic-bezier(.2,.75,.25,1);
+    }
+
+    .firework-title {
+      margin: 0 0 12px;
+      color: #fffaf5;
+      font-family: "Playfair Display", "Cairo", sans-serif;
+      font-size: clamp(2.1rem, 7vw, 5.2rem);
+      line-height: 1.05;
+      letter-spacing: .08em;
+      opacity: 0;
+      text-shadow: 0 0 28px rgba(242,164,183,.3);
+      transform: scale(.92);
+      transition: .7s cubic-bezier(.2,.75,.25,1);
+    }
+
+    .intro.is-celebrating .firework-title {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .firework-title span {
+      display: block;
+      margin-top: 8px;
+      color: #f2a4b7;
+      font-size: .7em;
+      letter-spacing: .12em;
     }
 
     .intro-mark {
@@ -90,6 +127,11 @@
       background: transparent;
       cursor: pointer;
       transition: .25s ease;
+    }
+
+    .enter:disabled {
+      cursor: wait;
+      opacity: .72;
     }
 
     .enter:hover {
@@ -555,8 +597,10 @@
 </head>
 <body>
   <section class="intro" id="intro" aria-label="بداية الاحتفال">
+    <canvas id="fireworks" aria-hidden="true"></canvas>
     <div class="intro-inner">
       <div class="intro-mark">M</div>
+      <h2 class="firework-title">HAPPY BIRTHDAY<span>ROMA 🎉</span></h2>
       <p>THIS ONE IS FOR YOU</p>
       <button class="enter" id="enter" type="button">دخول الاحتفال ✦</button>
     </div>
@@ -576,7 +620,7 @@
       <div class="copy">
         <p class="eyebrow">CHAPTER ONE · A NEW AGE</p>
         <h1>عيد ميلادك <span>Mariam</span></h1>
-        <p class="lead">من ساعة ما نورت الدنيا، وهي أيامي بدأت تكون أحلى. النهارده مش بس تاريخ جديد في الكالندر… النهارده احتفال بكل ما فيكي من نور وحُسن وهدوء يكسب قلب أي حد يعرفك.</p>
+        <p class="lead" id="birthday-typewriter"></p>
         <div class="actions">
           <button class="button button-primary" id="celebrate" type="button"><span>احتفلي معانا</span><span aria-hidden="true">✦</span></button>
           <button class="button button-ghost" id="open-wish" type="button" aria-expanded="false">افتحي الرسالة</button>
@@ -611,11 +655,112 @@
     const wishButton = document.querySelector("#open-wish");
     const wish = document.querySelector("#wish");
     const colors = ["#f2a4b7", "#dfc48a", "#fffaf5", "#9f83b7", "#d86d8c"];
+    const birthdayMessage = "كل سنة وانتي طيبة يا مريوم النهاردة انتي وتميتي عشرين سنة كانت لحظة حلوة ان اكون موجود معاكي حبيت اقولك انك مش بس صديقة انتي اختي الكبيرة وقفتي جانبي في حاجات كتير ربنا يخليكي لينا وميحرمنيش منك ابدا يا احلى من يتم العشرين";
+    const typewriter = document.querySelector("#birthday-typewriter");
+    const canvas = document.querySelector("#fireworks");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    let fireworksAnimation;
+
+    function resizeFireworks() {
+      const ratio = window.devicePixelRatio || 1;
+      canvas.width = innerWidth * ratio;
+      canvas.height = innerHeight * ratio;
+      canvas.style.width = `${innerWidth}px`;
+      canvas.style.height = `${innerHeight}px`;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    }
+
+    function createFirework() {
+      const x = 80 + Math.random() * (innerWidth - 160);
+      const y = 70 + Math.random() * (innerHeight * .48);
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      for (let i = 0; i < 64; i += 1) {
+        const angle = (Math.PI * 2 * i) / 64;
+        const speed = 2 + Math.random() * 4;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          color,
+          size: 1.5 + Math.random() * 2
+        });
+      }
+    }
+
+    function animateFireworks() {
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      particles = particles.filter(particle => particle.alpha > .02);
+      particles.forEach(particle => {
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+        particle.vy += .025;
+        particle.vx *= .99;
+        particle.alpha *= .985;
+        ctx.globalAlpha = particle.alpha;
+        ctx.fillStyle = particle.color;
+        ctx.beginPath();
+        ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+      if (particles.length) fireworksAnimation = requestAnimationFrame(animateFireworks);
+    }
+
+    function startFireworks() {
+      resizeFireworks();
+      let bursts = 0;
+      const burst = setInterval(() => {
+        createFirework();
+        if (!fireworksAnimation) animateFireworks();
+        bursts += 1;
+        if (bursts >= 7) clearInterval(burst);
+      }, 260);
+    }
+
+    function playCelebrationMelody() {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return;
+      const audio = new AudioContext();
+      const notes = [523.25, 659.25, 783.99, 659.25, 698.46, 783.99, 1046.50];
+      let time = audio.currentTime + .08;
+      notes.forEach((frequency, index) => {
+        const oscillator = audio.createOscillator();
+        const gain = audio.createGain();
+        oscillator.type = index % 2 ? "triangle" : "sine";
+        oscillator.frequency.value = frequency;
+        gain.gain.setValueAtTime(.0001, time);
+        gain.gain.exponentialRampToValueAtTime(.11, time + .025);
+        gain.gain.exponentialRampToValueAtTime(.0001, time + .55);
+        oscillator.connect(gain).connect(audio.destination);
+        oscillator.start(time);
+        oscillator.stop(time + .58);
+        time += .42;
+      });
+    }
+
+    function typeBirthdayMessage() {
+      let index = 0;
+      typewriter.textContent = "";
+      const typing = setInterval(() => {
+        typewriter.textContent += birthdayMessage[index] || "";
+        index += 1;
+        if (index > birthdayMessage.length) clearInterval(typing);
+      }, 34);
+    }
 
     enter.addEventListener("click", () => {
-      intro.classList.add("is-open");
+      enter.disabled = true;
+      intro.classList.add("is-celebrating");
+      startFireworks();
+      playCelebrationMelody();
       launchCelebration(55);
+      setTimeout(() => intro.classList.add("is-open"), 3900);
+      setTimeout(typeBirthdayMessage, 4300);
     });
+
+    window.addEventListener("resize", resizeFireworks);
 
     function launchCelebration(amount) {
       for (let i = 0; i < amount; i += 1) {
