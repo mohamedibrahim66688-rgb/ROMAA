@@ -3,19 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f3eee4">
-  <title>عيد ميلاد مريم</title>
+  <meta name="theme-color" content="#090611">
+  <meta name="description" content="احتفالية عيد ميلاد مريم">
+  <title>Happy Birthday · Mariam</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Noto+Serif+Arabic:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --paper: #f3eee4;
-      --ink: #1b1b18;
-      --green: #2f5d50;
-      --mint: #bcd1c4;
-      --peach: #edaa91;
-      --line: rgba(27, 27, 24, .14);
+      --night: #090611;
+      --violet: #171126;
+      --pearl: #fffaf5;
+      --pink: #f2a4b7;
+      --rose: #d86d8c;
+      --gold: #dfc48a;
+      --glass: rgba(255, 255, 255, .065);
     }
 
     * { box-sizing: border-box; }
@@ -26,366 +28,519 @@
       margin: 0;
       min-width: 320px;
       min-height: 100vh;
-      color: var(--ink);
-      background: var(--paper);
-      font-family: "Cairo", sans-serif;
       overflow-x: hidden;
+      color: var(--pearl);
+      background:
+        radial-gradient(circle at 78% 18%, rgba(153, 96, 145, .18), transparent 24rem),
+        radial-gradient(circle at 12% 85%, rgba(77, 60, 125, .22), transparent 28rem),
+        var(--night);
+      font-family: "Cairo", sans-serif;
     }
 
     button { font: inherit; }
+
+    .intro {
+      position: fixed;
+      z-index: 100;
+      display: grid;
+      inset: 0;
+      place-items: center;
+      overflow: hidden;
+      background: #090611;
+      transition: transform 1s cubic-bezier(.77, 0, .18, 1), visibility 1s;
+    }
+
+    .intro.is-open {
+      transform: translateY(-100%);
+      visibility: hidden;
+    }
+
+    .intro-inner {
+      text-align: center;
+      animation: introRise 1.2s .2s both cubic-bezier(.2,.75,.25,1);
+    }
+
+    .intro-mark {
+      display: grid;
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 24px;
+      border: 1px solid rgba(223,196,138,.65);
+      border-radius: 50%;
+      color: var(--gold);
+      place-items: center;
+      font-family: "Playfair Display", serif;
+      font-size: 2.15rem;
+    }
+
+    .intro p {
+      margin: 0 0 19px;
+      color: rgba(255,250,245,.62);
+      font-size: .74rem;
+      font-weight: 700;
+      letter-spacing: .24em;
+    }
+
+    .enter {
+      min-height: 48px;
+      padding: 11px 24px;
+      border: 1px solid rgba(255,250,245,.38);
+      border-radius: 999px;
+      color: var(--pearl);
+      background: transparent;
+      cursor: pointer;
+      transition: .25s ease;
+    }
+
+    .enter:hover {
+      border-color: var(--pink);
+      background: rgba(242,164,183,.1);
+      transform: translateY(-3px);
+    }
 
     .page {
       position: relative;
       min-height: 100svh;
       overflow: hidden;
+      isolation: isolate;
     }
+
+    .orb {
+      position: absolute;
+      z-index: -1;
+      border-radius: 50%;
+      filter: blur(1px);
+      opacity: .65;
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .orb-one {
+      top: 11%;
+      right: -140px;
+      width: 330px;
+      height: 330px;
+      border: 1px solid rgba(242,164,183,.16);
+      box-shadow: inset 0 0 90px rgba(242,164,183,.04);
+    }
+
+    .orb-two {
+      bottom: -210px;
+      left: -160px;
+      width: 440px;
+      height: 440px;
+      border: 1px solid rgba(223,196,138,.11);
+      animation-delay: -3s;
+    }
+
+    .stars {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .stars i {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 13px rgba(223,196,138,.8);
+      animation: twinkle 3s ease-in-out infinite;
+    }
+
+    .stars i:nth-child(1) { top: 13%; right: 18%; }
+    .stars i:nth-child(2) { top: 32%; left: 12%; animation-delay: -1s; }
+    .stars i:nth-child(3) { top: 67%; right: 9%; animation-delay: -.5s; }
+    .stars i:nth-child(4) { bottom: 12%; left: 37%; animation-delay: -2s; }
+    .stars i:nth-child(5) { top: 22%; left: 44%; animation-delay: -1.5s; }
 
     .topbar {
-      position: absolute;
-      z-index: 10;
-      top: 0;
-      right: 0;
-      left: 0;
       display: flex;
+      width: 100%;
       align-items: center;
       justify-content: space-between;
-      padding: 22px clamp(22px, 5vw, 72px);
+      padding: 26px clamp(20px, 5vw, 74px);
     }
 
-    .brand {
+    .monogram {
       display: flex;
       align-items: center;
-      gap: 9px;
-      font-size: .82rem;
-      font-weight: 800;
-      letter-spacing: .02em;
+      gap: 11px;
+      color: rgba(255,250,245,.78);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .16em;
     }
 
-    .brand-mark {
+    .monogram span {
       display: grid;
-      width: 34px;
-      height: 34px;
-      border: 1px solid var(--ink);
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(255,250,245,.32);
       border-radius: 50%;
+      font-family: "Playfair Display", serif;
       place-items: center;
-      font-family: "Noto Serif Arabic", serif;
+      letter-spacing: 0;
     }
 
-    .date {
-      color: rgba(27, 27, 24, .72);
-      font-size: .78rem;
-      font-weight: 600;
+    .sound {
+      display: inline-grid;
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(255,250,245,.18);
+      border-radius: 50%;
+      color: var(--gold);
+      background: rgba(255,255,255,.03);
+      cursor: pointer;
+      place-items: center;
     }
 
     .hero {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(330px, .78fr);
-      min-height: 100svh;
+      min-height: calc(100svh - 92px);
+      grid-template-columns: minmax(0, 1.08fr) minmax(320px, .92fr);
+      align-items: center;
+      gap: clamp(20px, 5vw, 80px);
+      width: min(1180px, calc(100% - clamp(40px, 10vw, 148px)));
+      margin: 0 auto;
+      padding: 30px 0 64px;
     }
 
     .copy {
-      display: flex;
-      z-index: 2;
-      flex-direction: column;
-      justify-content: center;
-      padding: 92px clamp(24px, 7vw, 112px) 48px;
-      border-left: 1px solid var(--line);
+      position: relative;
+      z-index: 3;
     }
 
-    .kicker {
+    .eyebrow {
       display: flex;
       align-items: center;
       gap: 12px;
-      margin: 0 0 28px;
-      color: var(--green);
-      font-size: .76rem;
-      font-weight: 800;
-      letter-spacing: .15em;
+      margin: 0 0 23px;
+      color: var(--gold);
+      font-size: .73rem;
+      font-weight: 700;
+      letter-spacing: .16em;
     }
 
-    .kicker::before {
-      width: 38px;
-      height: 2px;
-      background: var(--green);
+    .eyebrow::after {
+      width: 54px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold), transparent);
       content: "";
     }
 
     h1 {
       margin: 0;
-      max-width: 680px;
-      font-family: "Noto Serif Arabic", serif;
-      font-size: clamp(4.2rem, 8.4vw, 8.2rem);
+      max-width: 670px;
+      font-size: clamp(4.2rem, 8.2vw, 7.8rem);
       line-height: .96;
-      letter-spacing: -.075em;
+      letter-spacing: -.065em;
     }
 
-    h1 em {
+    h1 span {
       display: block;
-      color: var(--green);
-      font-size: .63em;
-      font-style: normal;
-      font-weight: 700;
-      letter-spacing: -.035em;
+      margin-top: 6px;
+      color: var(--pink);
+      font-family: "Playfair Display", serif;
+      font-size: .67em;
+      font-style: italic;
+      font-weight: 600;
+      letter-spacing: -.04em;
+      text-shadow: 0 12px 50px rgba(242,164,183,.13);
     }
 
-    .message {
-      max-width: 520px;
-      margin: 27px 0 0;
-      color: rgba(27, 27, 24, .69);
-      font-size: clamp(.95rem, 1.25vw, 1.08rem);
+    .lead {
+      max-width: 560px;
+      margin: 25px 0 0;
+      color: rgba(255,250,245,.68);
+      font-size: clamp(.94rem, 1.25vw, 1.08rem);
       line-height: 2.05;
     }
 
     .actions {
       display: flex;
-      flex-wrap: wrap;
       gap: 12px;
-      margin-top: 34px;
+      margin-top: 32px;
     }
 
-    .btn {
-      min-height: 58px;
-      border: 1px solid var(--ink);
-      border-radius: 3px;
-      cursor: pointer;
-      transition: transform .22s ease, background .22s ease, color .22s ease;
-    }
-
-    .btn:hover { transform: translateY(-3px); }
-    .btn:focus-visible { outline: 3px solid var(--peach); outline-offset: 4px; }
-
-    .btn-primary {
-      min-width: 180px;
-      padding: 12px 24px;
-      color: #fff;
-      background: var(--ink);
-    }
-
-    .btn-primary:hover { background: var(--green); border-color: var(--green); }
-
-    .btn-secondary {
+    .button {
       display: inline-flex;
-      min-width: 155px;
+      min-height: 54px;
       align-items: center;
       justify-content: center;
-      padding: 12px 20px;
-      color: var(--ink);
-      background: transparent;
+      gap: 10px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform .22s ease, box-shadow .22s ease, background .22s ease;
     }
 
-    .btn-secondary:hover { background: #fff9ef; }
+    .button:hover { transform: translateY(-4px); }
+    .button:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
 
-    .art {
+    .button-primary {
+      min-width: 182px;
+      border: 0;
+      color: #22142a;
+      background: linear-gradient(135deg, #f7bec8, #ead29d);
+      box-shadow: 0 14px 45px rgba(242,164,183,.14);
+      font-weight: 800;
+    }
+
+    .button-primary:hover { box-shadow: 0 18px 55px rgba(242,164,183,.25); }
+
+    .button-ghost {
+      border: 1px solid rgba(255,250,245,.18);
+      color: var(--pearl);
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+    }
+
+    .visual {
       position: relative;
-      display: grid;
-      min-height: 620px;
-      align-items: center;
-      overflow: hidden;
-      background:
-        linear-gradient(rgba(47,93,80,.07) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(47,93,80,.07) 1px, transparent 1px),
-        var(--mint);
-      background-size: 46px 46px;
+      min-height: 560px;
     }
 
-    .art::before {
+    .ring {
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 180px;
-      height: 180px;
-      border: 1px solid rgba(27,27,24,.16);
+      top: 50%;
+      left: 50%;
+      width: min(39vw, 480px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(223,196,138,.2);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      animation: orbit 24s linear infinite;
+    }
+
+    .ring::before,
+    .ring::after {
+      position: absolute;
       border-radius: 50%;
       content: "";
-      transform: translate(-55%, -55%);
     }
 
-    .number {
+    .ring::before {
+      inset: 22px;
+      border: 1px dashed rgba(242,164,183,.18);
+    }
+
+    .ring::after {
+      top: 10%;
+      right: 7%;
+      width: 9px;
+      height: 9px;
+      background: var(--gold);
+      box-shadow: 0 0 18px var(--gold);
+    }
+
+    .card {
       position: absolute;
-      top: 86px;
-      left: 42px;
-      z-index: 1;
-      color: rgba(27,27,24,.12);
-      font-family: "Noto Serif Arabic", serif;
-      font-size: clamp(8rem, 15vw, 13rem);
-      line-height: 1;
-      transform: rotate(-8deg);
-      user-select: none;
+      top: 50%;
+      left: 50%;
+      width: min(28vw, 342px);
+      aspect-ratio: .76;
+      border: 1px solid rgba(255,250,245,.16);
+      border-radius: 210px 210px 28px 28px;
+      background:
+        linear-gradient(160deg, rgba(255,255,255,.11), rgba(255,255,255,.025)),
+        rgba(34,25,48,.55);
+      box-shadow: 0 40px 100px rgba(0,0,0,.32);
+      transform: translate(-50%, -50%) rotate(3deg);
+      backdrop-filter: blur(16px);
+      animation: cardEnter 1.1s .35s both cubic-bezier(.2,.75,.25,1);
     }
 
-    .poster {
-      position: relative;
-      z-index: 3;
-      width: min(72%, 430px);
-      aspect-ratio: 4 / 5.15;
-      margin: 42px auto 20px;
-      padding: 22px;
-      border: 1px solid rgba(27,27,24,.16);
-      background: #faf7ef;
-      box-shadow: 18px 20px 0 rgba(47,93,80,.17);
-      transform: rotate(2deg);
-    }
-
-    .poster-inner {
-      display: flex;
-      height: 100%;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      border: 1px solid var(--line);
-      padding: 34px 22px 24px;
+    .card-inner {
+      position: absolute;
+      display: grid;
+      inset: 14px;
+      border: 1px solid rgba(223,196,138,.15);
+      border-radius: 196px 196px 20px 20px;
+      place-items: center;
       text-align: center;
     }
 
-    .poster-label {
-      color: var(--green);
-      font-size: .72rem;
-      font-weight: 800;
-      letter-spacing: .18em;
-    }
-
-    .portrait {
+    .initial {
       position: relative;
-      display: grid;
-      width: 58%;
-      aspect-ratio: 1;
+      width: 150px;
+      height: 150px;
+      border: 1px solid rgba(242,164,183,.42);
       border-radius: 50%;
-      background: var(--peach);
-      place-items: center;
-      box-shadow: inset 0 0 0 10px rgba(250,247,239,.58);
+      background: radial-gradient(circle at 50% 35%, rgba(242,164,183,.28), rgba(242,164,183,.04));
     }
 
-    .portrait::before,
-    .portrait::after {
+    .initial::before {
       position: absolute;
-      border: 1px solid rgba(27,27,24,.32);
+      inset: -11px;
+      border: 1px dashed rgba(223,196,138,.22);
       border-radius: 50%;
       content: "";
     }
 
-    .portrait::before { width: 116%; height: 116%; }
-    .portrait::after { width: 136%; height: 136%; border-style: dashed; }
-
-    .initial {
-      color: #fffaf1;
-      font-family: "Noto Serif Arabic", serif;
-      font-size: clamp(4rem, 9vw, 7rem);
-      line-height: 1;
-      transform: translateY(-2%);
+    .initial span {
+      display: grid;
+      height: 100%;
+      color: var(--pearl);
+      font-family: "Playfair Display", serif;
+      font-size: 6.2rem;
+      place-items: center;
+      text-shadow: 0 10px 38px rgba(242,164,183,.22);
     }
 
-    .poster-name {
+    .card-name {
+      position: absolute;
+      right: 0;
+      bottom: 33px;
+      left: 0;
       margin: 0;
-      font-family: "Noto Serif Arabic", serif;
-      font-size: clamp(2.2rem, 5vw, 4.1rem);
-      line-height: 1;
+      font-family: "Playfair Display", serif;
+      font-size: 2.35rem;
+      font-style: italic;
     }
 
-    .poster-sub {
-      margin: 8px 0 0;
-      color: rgba(27,27,24,.58);
-      font-size: .72rem;
+    .card-date {
+      position: absolute;
+      right: 0;
+      bottom: 15px;
+      left: 0;
+      color: var(--gold);
+      font-size: .58rem;
       font-weight: 700;
+      letter-spacing: .22em;
     }
 
-    .flower {
+    .spark {
       position: absolute;
       z-index: 4;
-      color: var(--green);
-      font-size: clamp(3.4rem, 7vw, 6.5rem);
-      transform: rotate(-18deg);
+      color: var(--gold);
+      font-size: 1.5rem;
+      animation: twinkle 2.6s ease-in-out infinite;
     }
 
-    .flower-one { right: 4%; bottom: 8%; }
-    .flower-two { top: 11%; left: 5%; transform: rotate(22deg); font-size: 3rem; }
+    .spark-one { top: 16%; right: 10%; }
+    .spark-two { bottom: 14%; left: 8%; animation-delay: -1.2s; }
 
     .wish {
       position: fixed;
-      z-index: 30;
-      right: 24px;
-      bottom: 24px;
-      width: min(420px, calc(100vw - 48px));
-      padding: 22px 24px;
-      border: 1px solid rgba(27,27,24,.16);
-      border-radius: 3px;
-      background: #fffaf1;
-      box-shadow: 0 20px 70px rgba(27,27,24,.18);
+      z-index: 40;
+      right: 26px;
+      bottom: 26px;
+      width: min(390px, calc(100vw - 52px));
+      border: 1px solid rgba(255,250,245,.12);
+      border-radius: 20px;
+      background: rgba(18,13,28,.92);
+      box-shadow: 0 22px 70px rgba(0,0,0,.38);
       opacity: 0;
-      transform: translateY(25px);
+      transform: translateY(25px) scale(.96);
       visibility: hidden;
-      transition: .35s ease;
+      backdrop-filter: blur(20px);
+      transition: .45s cubic-bezier(.2,.75,.25,1);
     }
 
     .wish.is-visible {
+      padding: 20px 22px;
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
       visibility: visible;
     }
 
     .wish strong {
       display: block;
-      margin-bottom: 7px;
-      color: var(--green);
-      font-family: "Noto Serif Arabic", serif;
-      font-size: 1.22rem;
+      margin-bottom: 5px;
+      color: var(--pink);
+      font-family: "Playfair Display", serif;
+      font-size: 1.14rem;
+      font-style: italic;
     }
 
     .wish p {
       margin: 0;
-      color: rgba(27,27,24,.76);
-      font-size: .88rem;
+      color: rgba(255,250,245,.72);
+      font-size: .86rem;
       line-height: 1.9;
     }
 
-    .petal {
+    .confetti {
       position: fixed;
-      z-index: 20;
-      top: -30px;
-      width: 12px;
-      height: 22px;
-      border-radius: 80% 20% 70% 30%;
+      z-index: 60;
+      top: -20px;
+      width: 9px;
+      height: 16px;
+      border-radius: 2px;
       pointer-events: none;
-      animation: drift var(--time) linear forwards;
+      animation: fall var(--time) linear forwards;
     }
 
-    @keyframes drift {
-      to {
-        transform: translate3d(var(--sway), 110vh, 0) rotate(var(--spin));
-      }
+    @keyframes introRise {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translate(-50%, -42%) rotate(8deg) scale(.9); }
+      to { opacity: 1; transform: translate(-50%, -50%) rotate(3deg) scale(1); }
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-16px) scale(1.03); }
+    }
+
+    @keyframes orbit { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+    @keyframes twinkle {
+      0%,100% { opacity: .25; transform: scale(.75) rotate(0); }
+      50% { opacity: 1; transform: scale(1.15) rotate(45deg); }
+    }
+
+    @keyframes fall {
+      to { transform: translate3d(var(--sway), 105vh, 0) rotate(var(--spin)); }
     }
 
     @media (max-width: 900px) {
-      .topbar { padding: 16px 20px; }
-      .hero { grid-template-columns: 1fr; }
-      .copy {
-        min-height: 68svh;
-        justify-content: flex-end;
-        padding: 110px 24px 52px;
-        border-left: 0;
+      .hero {
+        grid-template-columns: 1fr;
+        width: min(680px, calc(100% - 40px));
+        gap: 0;
+        padding-top: 30px;
       }
-      h1 { max-width: 520px; font-size: clamp(4rem, 16vw, 7.2rem); }
-      .art { min-height: 590px; }
-      .poster { width: min(72%, 390px); }
+      .copy { text-align: center; }
+      .eyebrow, .actions { justify-content: center; }
+      .eyebrow::after { display: none; }
+      h1 { max-width: none; font-size: clamp(4.2rem, 14vw, 7rem); }
+      .lead { max-width: 600px; margin-inline: auto; }
+      .visual { min-height: 500px; }
+      .ring { width: min(70vw, 430px); }
+      .card { width: min(58vw, 330px); }
     }
 
-    @media (max-width: 520px) {
-      .date { display: none; }
-      .copy { min-height: 64svh; padding: 92px 20px 38px; }
-      .kicker { margin-bottom: 17px; }
-      h1 { font-size: clamp(3.65rem, 18vw, 5.3rem); }
-      .message { margin-top: 17px; line-height: 1.95; }
-      .actions { margin-top: 24px; }
-      .btn { min-height: 52px; }
-      .btn-primary { flex: 1; min-width: 160px; }
-      .btn-secondary { flex: 1; min-width: 140px; }
-      .art { min-height: 490px; }
-      .poster { width: 66%; margin-top: 30px; padding: 14px; box-shadow: 11px 12px 0 rgba(47,93,80,.17); }
-      .poster-inner { padding: 23px 12px 18px; }
-      .portrait { width: 54%; }
-      .poster-name { font-size: 2.35rem; }
-      .number { top: 60px; left: 20px; }
-      .flower-one { right: 1%; bottom: 4%; }
-      .wish { right: 16px; bottom: 16px; width: calc(100vw - 32px); }
+    @media (max-width: 540px) {
+      .topbar { padding: 18px 18px; }
+      .monogram { font-size: .62rem; }
+      .monogram span { width: 36px; height: 36px; }
+      .sound { width: 38px; height: 38px; }
+      .hero {
+        width: calc(100% - 36px);
+        min-height: calc(100svh - 72px);
+        padding: 22px 0 36px;
+      }
+      .eyebrow { margin-bottom: 15px; font-size: .65rem; }
+      h1 { font-size: clamp(3.65rem, 17vw, 5.2rem); }
+      .lead { margin-top: 16px; font-size: .86rem; line-height: 1.9; }
+      .actions { margin-top: 22px; }
+      .button { min-height: 50px; padding: 10px 15px; font-size: .78rem; }
+      .button-primary { flex: 1.15; min-width: 150px; }
+      .button-ghost { flex: .85; min-width: 140px; }
+      .visual { min-height: 390px; }
+      .ring { width: 300px; }
+      .card { width: 220px; }
+      .initial { width: 112px; height: 112px; }
+      .initial span { font-size: 4.6rem; }
+      .card-name { bottom: 24px; font-size: 1.8rem; }
+      .card-date { bottom: 11px; }
+      .wish { right: 18px; bottom: 18px; width: calc(100vw - 36px); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -399,72 +554,92 @@
   </style>
 </head>
 <body>
+  <section class="intro" id="intro" aria-label="بداية الاحتفال">
+    <div class="intro-inner">
+      <div class="intro-mark">M</div>
+      <p>THIS ONE IS FOR YOU</p>
+      <button class="enter" id="enter" type="button">دخول الاحتفال ✦</button>
+    </div>
+  </section>
+
   <main class="page">
+    <div class="orb orb-one" aria-hidden="true"></div>
+    <div class="orb orb-two" aria-hidden="true"></div>
+    <div class="stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
     <header class="topbar">
-      <div class="brand"><span class="brand-mark">م</span><span>MARIAM</span></div>
-      <div class="date">A CELEBRATION OF YOU</div>
+      <div class="monogram"><span>M</span><b>MARIAM</b></div>
+      <button class="sound" id="celebrate-small" type="button" aria-label="احتفال صغير">✦</button>
     </header>
 
     <section class="hero">
       <div class="copy">
-        <p class="kicker">اليوم لكِ.. ومرة وحدة في السنة</p>
-        <h1>عيد ميلاد <em>سعيد يا مريم</em></h1>
-        <p class="message">في يوم زي النهارده، الدنيا تستاهل تفاصيل أجمل.. سنينك الجديدة مليانة نور، وقلوب بتحبك، ومسافات بتجمعك بالحاجة اللي بتسعدك.</p>
+        <p class="eyebrow">CHAPTER ONE · A NEW AGE</p>
+        <h1>عيد ميلادك <span>Mariam</span></h1>
+        <p class="lead">من ساعة ما نورت الدنيا، وهي أيامي بدأت تكون أحلى. النهارده مش بس تاريخ جديد في الكالندر… النهارده احتفال بكل ما فيكي من نور وحُسن وهدوء يكسب قلب أي حد يعرفك.</p>
         <div class="actions">
-          <button class="btn btn-primary" id="celebrate" type="button">نحتفل النهارده</button>
-          <button class="btn btn-secondary" id="wish" type="button" aria-expanded="false">إيه هي أمنيتك؟</button>
+          <button class="button button-primary" id="celebrate" type="button"><span>احتفلي معانا</span><span aria-hidden="true">✦</span></button>
+          <button class="button button-ghost" id="open-wish" type="button" aria-expanded="false">افتحي الرسالة</button>
         </div>
       </div>
 
-      <div class="art" aria-label="بطاقة عيد ميلاد لمريم">
-        <span class="number" aria-hidden="true">∞</span>
-        <span class="flower flower-two" aria-hidden="true">✿</span>
-        <article class="poster">
-          <div class="poster-inner">
-            <span class="poster-label">M Y · B I R T H D A Y</span>
-            <div class="portrait"><span class="initial">م</span></div>
-            <div>
-              <h2 class="poster-name">مريم</h2>
-              <p class="poster-sub">A NEW CHAPTER BEGINS</p>
-            </div>
+      <div class="visual" aria-label="بطاقة شخصية عيد ميلاد مريم">
+        <div class="ring"></div>
+        <article class="card">
+          <div class="card-inner">
+            <div class="initial"><span>م</span></div>
+            <p class="card-name">Mariam</p>
+            <p class="card-date">BORN TO SHINE</p>
           </div>
         </article>
-        <span class="flower flower-one" aria-hidden="true">✿</span>
+        <span class="spark spark-one" aria-hidden="true">✦</span>
+        <span class="spark spark-two" aria-hidden="true">✧</span>
       </div>
     </section>
 
-    <aside class="wish" id="wish-card" aria-live="polite" aria-hidden="true">
-      <strong>أمنيتي لك</strong>
-      <p>اتمنى السنة الجديدة تجيب لك فرصة سعيدة، وضحكة من القلب، وشخص يطمنك دايمًا أنك تستاهلي كل الخير.</p>
+    <aside class="wish" id="wish" aria-live="polite" aria-hidden="true">
+      <strong>For Mariam، بكل الحب</strong>
+      <p>أتمنى السنة الجديدة تديك راحة البال، وناس تسوا وجودها في حياتك، وأيام خفيفة على قلبك وأحلام تثبت إنك قدّها دايمًا. كل سنة وأنتِ أجمل نسخة من نفسك.</p>
     </aside>
   </main>
 
   <script>
+    const intro = document.querySelector("#intro");
+    const enter = document.querySelector("#enter");
     const celebrate = document.querySelector("#celebrate");
-    const wishButton = document.querySelector("#wish");
-    const wishCard = document.querySelector("#wish-card");
-    const palette = ["#edaa91", "#2f5d50", "#f0c66f", "#ffffff", "#b58ca7"];
+    const smallCelebrate = document.querySelector("#celebrate-small");
+    const wishButton = document.querySelector("#open-wish");
+    const wish = document.querySelector("#wish");
+    const colors = ["#f2a4b7", "#dfc48a", "#fffaf5", "#9f83b7", "#d86d8c"];
 
-    celebrate.addEventListener("click", () => {
-      for (let i = 0; i < 75; i += 1) {
-        const petal = document.createElement("span");
-        petal.className = "petal";
-        petal.style.left = `${Math.random() * 100}vw`;
-        petal.style.background = palette[Math.floor(Math.random() * palette.length)];
-        petal.style.setProperty("--time", `${3 + Math.random() * 3}s`);
-        petal.style.setProperty("--sway", `${Math.random() * 280 - 140}px`);
-        petal.style.setProperty("--spin", `${Math.random() * 900 - 450}deg`);
-        petal.style.animationDelay = `${Math.random() * .7}s`;
-        document.body.append(petal);
-        petal.addEventListener("animationend", () => petal.remove(), { once: true });
-      }
+    enter.addEventListener("click", () => {
+      intro.classList.add("is-open");
+      launchCelebration(55);
     });
 
+    function launchCelebration(amount) {
+      for (let i = 0; i < amount; i += 1) {
+        const piece = document.createElement("span");
+        piece.className = "confetti";
+        piece.style.left = `${Math.random() * 100}vw`;
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.setProperty("--time", `${2.8 + Math.random() * 2.8}s`);
+        piece.style.setProperty("--sway", `${Math.random() * 240 - 120}px`);
+        piece.style.setProperty("--spin", `${Math.random() * 900 - 450}deg`);
+        piece.style.animationDelay = `${Math.random() * .8}s`;
+        document.body.append(piece);
+        piece.addEventListener("animationend", () => piece.remove(), { once: true });
+      }
+    }
+
+    celebrate.addEventListener("click", () => launchCelebration(110));
+    smallCelebrate.addEventListener("click", () => launchCelebration(45));
+
     wishButton.addEventListener("click", () => {
-      const visible = wishButton.getAttribute("aria-expanded") === "true";
-      wishButton.setAttribute("aria-expanded", String(!visible));
-      wishCard.setAttribute("aria-hidden", String(visible));
-      wishCard.classList.toggle("is-visible", !visible);
+      const isOpen = wishButton.getAttribute("aria-expanded") === "true";
+      wishButton.setAttribute("aria-expanded", String(!isOpen));
+      wish.setAttribute("aria-hidden", String(isOpen));
+      wish.classList.toggle("is-visible", !isOpen);
     });
   </script>
 </body>
