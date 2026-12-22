@@ -1,22 +1,21 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#120e1b">
-  <meta name="description" content="يوم مميز لشخص مميز.. كل سنة وأنتِ طيبة يا مريم">
-  <title>عيد ميلاد سعيد يا مريم ✨</title>
+  <meta name="theme-color" content="#f3eee4">
+  <title>عيد ميلاد مريم</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Noto+Serif+Arabic:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      color-scheme: dark;
-      --ink: #fff8f1;
-      --muted: #c7b9c8;
-      --rose: #f3a8ba;
-      --gold: #f7d69a;
-      --night: #120e1b;
+      --paper: #f3eee4;
+      --ink: #1b1b18;
+      --green: #2f5d50;
+      --mint: #bcd1c4;
+      --peach: #edaa91;
+      --line: rgba(27, 27, 24, .14);
     }
 
     * { box-sizing: border-box; }
@@ -27,340 +26,366 @@
       margin: 0;
       min-width: 320px;
       min-height: 100vh;
-      overflow-x: hidden;
       color: var(--ink);
-      background:
-        radial-gradient(ellipse at 50% 38%, rgba(107, 48, 84, .29), transparent 48%),
-        radial-gradient(ellipse at 12% 82%, rgba(61, 42, 91, .24), transparent 36%),
-        var(--night);
+      background: var(--paper);
       font-family: "Cairo", sans-serif;
+      overflow-x: hidden;
     }
 
     button { font: inherit; }
 
-    .scene {
+    .page {
       position: relative;
-      display: grid;
       min-height: 100svh;
-      place-items: center;
-      padding: 48px 24px 60px;
-      isolation: isolate;
-    }
-
-    .scene::before,
-    .scene::after {
-      position: absolute;
-      z-index: -1;
-      width: min(42vw, 520px);
-      aspect-ratio: 1;
-      border: 1px solid rgba(247, 214, 154, .12);
-      border-radius: 50%;
-      content: "";
-      animation: orbit 32s linear infinite;
-    }
-
-    .scene::before { top: -18%; right: -18%; }
-    .scene::after {
-      bottom: -38%;
-      left: -12%;
-      width: min(58vw, 720px);
-      animation-direction: reverse;
-    }
-
-    .sparkles {
-      position: absolute;
-      inset: 0;
-      z-index: -1;
       overflow: hidden;
-      pointer-events: none;
     }
 
-    .sparkle {
+    .topbar {
       position: absolute;
-      color: var(--gold);
-      opacity: .65;
-      animation: twinkle 3s ease-in-out infinite;
-    }
-
-    .sparkle:nth-child(1) { top: 16%; left: 15%; font-size: 18px; }
-    .sparkle:nth-child(2) { top: 29%; right: 14%; font-size: 12px; animation-delay: 1s; }
-    .sparkle:nth-child(3) { top: 69%; left: 19%; font-size: 14px; animation-delay: 1.7s; }
-    .sparkle:nth-child(4) { top: 76%; right: 20%; font-size: 19px; animation-delay: .5s; }
-    .sparkle:nth-child(5) { top: 12%; right: 36%; font-size: 10px; animation-delay: 2s; }
-
-    .content {
-      width: min(100%, 760px);
-      text-align: center;
-      animation: appear 1s cubic-bezier(.2,.75,.25,1) both;
-    }
-
-    .eyebrow {
-      display: inline-flex;
+      z-index: 10;
+      top: 0;
+      right: 0;
+      left: 0;
+      display: flex;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 25px;
-      color: var(--gold);
+      justify-content: space-between;
+      padding: 22px clamp(22px, 5vw, 72px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+      place-items: center;
+      font-family: "Noto Serif Arabic", serif;
+    }
+
+    .date {
+      color: rgba(27, 27, 24, .72);
       font-size: .78rem;
       font-weight: 600;
-      letter-spacing: .11em;
     }
 
-    .eyebrow::before,
-    .eyebrow::after {
-      width: 28px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold));
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(330px, .78fr);
+      min-height: 100svh;
+    }
+
+    .copy {
+      display: flex;
+      z-index: 2;
+      flex-direction: column;
+      justify-content: center;
+      padding: 92px clamp(24px, 7vw, 112px) 48px;
+      border-left: 1px solid var(--line);
+    }
+
+    .kicker {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 28px;
+      color: var(--green);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .15em;
+    }
+
+    .kicker::before {
+      width: 38px;
+      height: 2px;
+      background: var(--green);
       content: "";
     }
-
-    .eyebrow::after { transform: rotate(180deg); }
 
     h1 {
       margin: 0;
-      font-size: clamp(2.7rem, 9vw, 6.5rem);
-      font-weight: 700;
-      line-height: 1.17;
-      letter-spacing: -.055em;
+      max-width: 680px;
+      font-family: "Noto Serif Arabic", serif;
+      font-size: clamp(4.2rem, 8.4vw, 8.2rem);
+      line-height: .96;
+      letter-spacing: -.075em;
     }
 
-    h1 span {
+    h1 em {
       display: block;
-      color: var(--rose);
-      font-family: "Playfair Display", "Cairo", serif;
-      font-size: 1.2em;
-      font-weight: 600;
-      letter-spacing: -.04em;
-      text-shadow: 0 0 55px rgba(243, 168, 186, .2);
+      color: var(--green);
+      font-size: .63em;
+      font-style: normal;
+      font-weight: 700;
+      letter-spacing: -.035em;
     }
 
-    .intro {
-      max-width: 510px;
-      margin: 22px auto 0;
-      color: var(--muted);
-      font-size: clamp(.96rem, 2.5vw, 1.12rem);
-      line-height: 2;
-    }
-
-    .cake-wrap {
-      position: relative;
-      display: grid;
-      width: 220px;
-      height: 205px;
-      margin: 30px auto 26px;
-      place-items: center;
-    }
-
-    .cake-glow {
-      position: absolute;
-      bottom: 18px;
-      width: 190px;
-      height: 75px;
-      border-radius: 50%;
-      background: rgba(243, 168, 186, .22);
-      filter: blur(32px);
-    }
-
-    .cake {
-      position: relative;
-      width: 152px;
-      height: 98px;
-      margin-top: 68px;
-      border-radius: 13px 13px 24px 24px;
-      background: linear-gradient(180deg, #f6c9cf 0 25%, #b55e80 26% 37%, #f6c9cf 38% 64%, #b55e80 65% 76%, #f6c9cf 77%);
-      box-shadow: 0 15px 35px rgba(0,0,0,.32), inset 0 -7px 12px rgba(111,41,75,.18);
-    }
-
-    .cake::before {
-      position: absolute;
-      top: -11px;
-      left: -4px;
-      width: 160px;
-      height: 27px;
-      border-radius: 50%;
-      background: #fff0e7;
-      box-shadow: inset 0 -5px 0 rgba(217, 137, 161, .35);
-      content: "";
-    }
-
-    .cake::after {
-      position: absolute;
-      top: 5px;
-      right: 26px;
-      width: 9px;
-      height: 13px;
-      border-radius: 50%;
-      background: #e48ba5;
-      box-shadow: -37px 0 #e48ba5, -74px 0 #e48ba5, -111px 0 #e48ba5;
-      content: "";
-    }
-
-    .candle {
-      position: absolute;
-      z-index: 1;
-      top: 0;
-      left: 50%;
-      width: 9px;
-      height: 47px;
-      border-radius: 5px;
-      background: repeating-linear-gradient(135deg, #fff1c8 0 7px, #d993a8 7px 14px);
-      transform: translateX(-50%);
-    }
-
-    .flame {
-      position: absolute;
-      top: -22px;
-      left: 50%;
-      width: 15px;
-      height: 22px;
-      border-radius: 50% 50% 45% 45%;
-      background: #ffd889;
-      box-shadow: 0 0 13px #ffce76, 0 0 30px rgba(255, 192, 102, .65);
-      transform: translateX(-50%);
-      transform-origin: 50% 100%;
-      animation: flicker 1.2s ease-in-out infinite alternate;
-    }
-
-    .cake-plate {
-      position: absolute;
-      bottom: 15px;
-      width: 198px;
-      height: 14px;
-      border: 1px solid rgba(247, 214, 154, .8);
-      border-radius: 50%;
-      background: linear-gradient(90deg, transparent, rgba(247, 214, 154, .32), transparent);
+    .message {
+      max-width: 520px;
+      margin: 27px 0 0;
+      color: rgba(27, 27, 24, .69);
+      font-size: clamp(.95rem, 1.25vw, 1.08rem);
+      line-height: 2.05;
     }
 
     .actions {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 13px;
-      margin-top: 28px;
+      gap: 12px;
+      margin-top: 34px;
     }
 
-    .button {
+    .btn {
+      min-height: 58px;
+      border: 1px solid var(--ink);
+      border-radius: 3px;
+      cursor: pointer;
+      transition: transform .22s ease, background .22s ease, color .22s ease;
+    }
+
+    .btn:hover { transform: translateY(-3px); }
+    .btn:focus-visible { outline: 3px solid var(--peach); outline-offset: 4px; }
+
+    .btn-primary {
+      min-width: 180px;
+      padding: 12px 24px;
+      color: #fff;
+      background: var(--ink);
+    }
+
+    .btn-primary:hover { background: var(--green); border-color: var(--green); }
+
+    .btn-secondary {
       display: inline-flex;
-      min-height: 52px;
+      min-width: 155px;
       align-items: center;
       justify-content: center;
-      gap: 9px;
-      padding: 12px 23px;
-      border: 1px solid transparent;
-      border-radius: 999px;
+      padding: 12px 20px;
       color: var(--ink);
-      cursor: pointer;
-      font-size: .92rem;
-      font-weight: 700;
-      text-decoration: none;
-      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+      background: transparent;
     }
 
-    .button:hover { transform: translateY(-3px); }
-    .button:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+    .btn-secondary:hover { background: #fff9ef; }
 
-    .button-primary {
-      color: #261523;
-      background: linear-gradient(135deg, #f4c9c8, #f4d79e);
-      box-shadow: 0 8px 30px rgba(231, 164, 170, .2);
-    }
-
-    .button-primary:hover { box-shadow: 0 12px 36px rgba(231, 164, 170, .32); }
-
-    .button-secondary {
-      border-color: rgba(255, 248, 241, .2);
-      background: rgba(255, 255, 255, .045);
-      backdrop-filter: blur(8px);
-    }
-
-    .button-secondary:hover { background: rgba(255, 255, 255, .09); }
-
-    .note {
-      max-width: 580px;
-      margin: 0 auto;
-      padding: 0 28px;
+    .art {
+      position: relative;
+      display: grid;
+      min-height: 620px;
+      align-items: center;
       overflow: hidden;
-      border: 1px solid rgba(247, 214, 154, .19);
-      border-radius: 20px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, .075), rgba(255, 255, 255, .025));
-      opacity: 0;
-      transform: translateY(12px);
-      transition: opacity .5s ease, transform .5s ease, padding .5s ease, margin .5s ease;
-      pointer-events: none;
+      background:
+        linear-gradient(rgba(47,93,80,.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(47,93,80,.07) 1px, transparent 1px),
+        var(--mint);
+      background-size: 46px 46px;
     }
 
-    .note.is-open {
-      margin-top: 26px;
-      padding: 24px 28px;
+    .art::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 180px;
+      height: 180px;
+      border: 1px solid rgba(27,27,24,.16);
+      border-radius: 50%;
+      content: "";
+      transform: translate(-55%, -55%);
+    }
+
+    .number {
+      position: absolute;
+      top: 86px;
+      left: 42px;
+      z-index: 1;
+      color: rgba(27,27,24,.12);
+      font-family: "Noto Serif Arabic", serif;
+      font-size: clamp(8rem, 15vw, 13rem);
+      line-height: 1;
+      transform: rotate(-8deg);
+      user-select: none;
+    }
+
+    .poster {
+      position: relative;
+      z-index: 3;
+      width: min(72%, 430px);
+      aspect-ratio: 4 / 5.15;
+      margin: 42px auto 20px;
+      padding: 22px;
+      border: 1px solid rgba(27,27,24,.16);
+      background: #faf7ef;
+      box-shadow: 18px 20px 0 rgba(47,93,80,.17);
+      transform: rotate(2deg);
+    }
+
+    .poster-inner {
+      display: flex;
+      height: 100%;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid var(--line);
+      padding: 34px 22px 24px;
+      text-align: center;
+    }
+
+    .poster-label {
+      color: var(--green);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+    }
+
+    .portrait {
+      position: relative;
+      display: grid;
+      width: 58%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--peach);
+      place-items: center;
+      box-shadow: inset 0 0 0 10px rgba(250,247,239,.58);
+    }
+
+    .portrait::before,
+    .portrait::after {
+      position: absolute;
+      border: 1px solid rgba(27,27,24,.32);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .portrait::before { width: 116%; height: 116%; }
+    .portrait::after { width: 136%; height: 136%; border-style: dashed; }
+
+    .initial {
+      color: #fffaf1;
+      font-family: "Noto Serif Arabic", serif;
+      font-size: clamp(4rem, 9vw, 7rem);
+      line-height: 1;
+      transform: translateY(-2%);
+    }
+
+    .poster-name {
+      margin: 0;
+      font-family: "Noto Serif Arabic", serif;
+      font-size: clamp(2.2rem, 5vw, 4.1rem);
+      line-height: 1;
+    }
+
+    .poster-sub {
+      margin: 8px 0 0;
+      color: rgba(27,27,24,.58);
+      font-size: .72rem;
+      font-weight: 700;
+    }
+
+    .flower {
+      position: absolute;
+      z-index: 4;
+      color: var(--green);
+      font-size: clamp(3.4rem, 7vw, 6.5rem);
+      transform: rotate(-18deg);
+    }
+
+    .flower-one { right: 4%; bottom: 8%; }
+    .flower-two { top: 11%; left: 5%; transform: rotate(22deg); font-size: 3rem; }
+
+    .wish {
+      position: fixed;
+      z-index: 30;
+      right: 24px;
+      bottom: 24px;
+      width: min(420px, calc(100vw - 48px));
+      padding: 22px 24px;
+      border: 1px solid rgba(27,27,24,.16);
+      border-radius: 3px;
+      background: #fffaf1;
+      box-shadow: 0 20px 70px rgba(27,27,24,.18);
+      opacity: 0;
+      transform: translateY(25px);
+      visibility: hidden;
+      transition: .35s ease;
+    }
+
+    .wish.is-visible {
       opacity: 1;
       transform: translateY(0);
-      pointer-events: auto;
+      visibility: visible;
     }
 
-    .note-title {
-      margin: 0 0 7px;
-      color: var(--gold);
-      font-family: "Playfair Display", "Cairo", serif;
-      font-size: 1.28rem;
-      font-style: italic;
+    .wish strong {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--green);
+      font-family: "Noto Serif Arabic", serif;
+      font-size: 1.22rem;
     }
 
-    .note p:last-child {
+    .wish p {
       margin: 0;
-      color: #e8dce7;
-      font-size: .96rem;
-      line-height: 2;
+      color: rgba(27,27,24,.76);
+      font-size: .88rem;
+      line-height: 1.9;
     }
 
-    .signature {
-      margin: 31px 0 0;
-      color: rgba(199, 185, 200, .72);
-      font-size: .77rem;
-      letter-spacing: .06em;
-    }
-
-    .heart { color: var(--rose); }
-
-    .confetti {
+    .petal {
       position: fixed;
-      z-index: 5;
-      top: -18px;
-      width: 10px;
-      height: 15px;
-      border-radius: 2px;
+      z-index: 20;
+      top: -30px;
+      width: 12px;
+      height: 22px;
+      border-radius: 80% 20% 70% 30%;
       pointer-events: none;
-      animation: fall var(--fall-time) linear forwards;
+      animation: drift var(--time) linear forwards;
     }
 
-    @keyframes appear {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes drift {
+      to {
+        transform: translate3d(var(--sway), 110vh, 0) rotate(var(--spin));
+      }
     }
 
-    @keyframes twinkle {
-      0%, 100% { opacity: .25; transform: scale(.8); }
-      50% { opacity: .95; transform: scale(1.2); }
+    @media (max-width: 900px) {
+      .topbar { padding: 16px 20px; }
+      .hero { grid-template-columns: 1fr; }
+      .copy {
+        min-height: 68svh;
+        justify-content: flex-end;
+        padding: 110px 24px 52px;
+        border-left: 0;
+      }
+      h1 { max-width: 520px; font-size: clamp(4rem, 16vw, 7.2rem); }
+      .art { min-height: 590px; }
+      .poster { width: min(72%, 390px); }
     }
 
-    @keyframes flicker {
-      from { transform: translateX(-50%) rotate(-4deg) scale(.96); }
-      to { transform: translateX(-50%) rotate(4deg) scale(1.06); }
-    }
-
-    @keyframes orbit { to { transform: rotate(360deg); } }
-
-    @keyframes fall {
-      to { transform: translate3d(var(--drift), 110vh, 0) rotate(760deg); }
-    }
-
-    @media (max-width: 540px) {
-      .scene { padding: 34px 21px 44px; }
-      .eyebrow { margin-bottom: 19px; font-size: .68rem; }
-      .cake-wrap { transform: scale(.9); margin: 20px auto 15px; }
-      .actions { gap: 10px; margin-top: 23px; }
-      .button { min-height: 49px; padding: 10px 17px; font-size: .85rem; }
-      .note.is-open { padding: 21px 20px; }
-      .scene::before { width: 75vw; }
-      .scene::after { width: 90vw; }
+    @media (max-width: 520px) {
+      .date { display: none; }
+      .copy { min-height: 64svh; padding: 92px 20px 38px; }
+      .kicker { margin-bottom: 17px; }
+      h1 { font-size: clamp(3.65rem, 18vw, 5.3rem); }
+      .message { margin-top: 17px; line-height: 1.95; }
+      .actions { margin-top: 24px; }
+      .btn { min-height: 52px; }
+      .btn-primary { flex: 1; min-width: 160px; }
+      .btn-secondary { flex: 1; min-width: 140px; }
+      .art { min-height: 490px; }
+      .poster { width: 66%; margin-top: 30px; padding: 14px; box-shadow: 11px 12px 0 rgba(47,93,80,.17); }
+      .poster-inner { padding: 23px 12px 18px; }
+      .portrait { width: 54%; }
+      .poster-name { font-size: 2.35rem; }
+      .number { top: 60px; left: 20px; }
+      .flower-one { right: 1%; bottom: 4%; }
+      .wish { right: 16px; bottom: 16px; width: calc(100vw - 32px); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -374,75 +399,72 @@
   </style>
 </head>
 <body>
-  <main class="scene">
-    <div class="sparkles" aria-hidden="true">
-      <span class="sparkle">✦</span>
-      <span class="sparkle">✧</span>
-      <span class="sparkle">✦</span>
-      <span class="sparkle">✧</span>
-      <span class="sparkle">✦</span>
-    </div>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">م</span><span>MARIAM</span></div>
+      <div class="date">A CELEBRATION OF YOU</div>
+    </header>
 
-    <section class="content" aria-labelledby="greeting">
-      <p class="eyebrow">يومك المميز وصل أخيرًا</p>
-      <h1 id="greeting">كل سنة وأنتِ <span>طيبة يا مريم</span></h1>
-      <p class="intro">النهارده مش يوم عادي.. النهارده اليوم اللي الدنيا نورت فيه بوجودك. عقبال سنين كلها فرح وضحكة حلوة زيك.</p>
-
-      <div class="cake-wrap" aria-hidden="true">
-        <div class="cake-glow"></div>
-        <div class="cake-plate"></div>
-        <div class="cake">
-          <span class="candle"><span class="flame"></span></span>
+    <section class="hero">
+      <div class="copy">
+        <p class="kicker">اليوم لكِ.. ومرة وحدة في السنة</p>
+        <h1>عيد ميلاد <em>سعيد يا مريم</em></h1>
+        <p class="message">في يوم زي النهارده، الدنيا تستاهل تفاصيل أجمل.. سنينك الجديدة مليانة نور، وقلوب بتحبك، ومسافات بتجمعك بالحاجة اللي بتسعدك.</p>
+        <div class="actions">
+          <button class="btn btn-primary" id="celebrate" type="button">نحتفل النهارده</button>
+          <button class="btn btn-secondary" id="wish" type="button" aria-expanded="false">إيه هي أمنيتك؟</button>
         </div>
       </div>
 
-      <div class="actions">
-        <button class="button button-primary" id="celebrate" type="button">
-          <span aria-hidden="true">✦</span> يلا نحتفل!
-        </button>
-        <button class="button button-secondary" id="open-note" type="button" aria-expanded="false" aria-controls="birthday-note">
-          <span aria-hidden="true">♡</span> افتحي رسالتك
-        </button>
+      <div class="art" aria-label="بطاقة عيد ميلاد لمريم">
+        <span class="number" aria-hidden="true">∞</span>
+        <span class="flower flower-two" aria-hidden="true">✿</span>
+        <article class="poster">
+          <div class="poster-inner">
+            <span class="poster-label">M Y · B I R T H D A Y</span>
+            <div class="portrait"><span class="initial">م</span></div>
+            <div>
+              <h2 class="poster-name">مريم</h2>
+              <p class="poster-sub">A NEW CHAPTER BEGINS</p>
+            </div>
+          </div>
+        </article>
+        <span class="flower flower-one" aria-hidden="true">✿</span>
       </div>
-
-      <article class="note" id="birthday-note" aria-hidden="true">
-        <p class="note-title">إلى مريم، بكل الحب</p>
-        <p>أتمنى سنتك الجديدة تكون مليانة لحظات حلوة، وأحلام بتتحقق، وناس بتحبك قد ما تستاهلي. خليكي دايمًا منورة الدنيا بطريقتك الجميلة. عيد ميلاد سعيد! <span class="heart">♥</span></p>
-      </article>
-
-      <p class="signature">صُمّم بحب عشان يومك <span class="heart">♥</span></p>
     </section>
+
+    <aside class="wish" id="wish-card" aria-live="polite" aria-hidden="true">
+      <strong>أمنيتي لك</strong>
+      <p>اتمنى السنة الجديدة تجيب لك فرصة سعيدة، وضحكة من القلب، وشخص يطمنك دايمًا أنك تستاهلي كل الخير.</p>
+    </aside>
   </main>
 
   <script>
-    const celebrateButton = document.querySelector("#celebrate");
-    const noteButton = document.querySelector("#open-note");
-    const note = document.querySelector("#birthday-note");
-    const colors = ["#f3a8ba", "#f7d69a", "#fff3e8", "#c8a4dc", "#e9849f"];
+    const celebrate = document.querySelector("#celebrate");
+    const wishButton = document.querySelector("#wish");
+    const wishCard = document.querySelector("#wish-card");
+    const palette = ["#edaa91", "#2f5d50", "#f0c66f", "#ffffff", "#b58ca7"];
 
-    celebrateButton.addEventListener("click", () => {
-      for (let i = 0; i < 90; i += 1) {
-        const piece = document.createElement("span");
-        piece.className = "confetti";
-        piece.setAttribute("aria-hidden", "true");
-        piece.style.left = `${Math.random() * 100}vw`;
-        piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-        piece.style.setProperty("--drift", `${Math.random() * 220 - 110}px`);
-        piece.style.setProperty("--fall-time", `${2.3 + Math.random() * 2.3}s`);
-        piece.style.animationDelay = `${Math.random() * .8}s`;
-        document.body.append(piece);
-        piece.addEventListener("animationend", () => piece.remove(), { once: true });
+    celebrate.addEventListener("click", () => {
+      for (let i = 0; i < 75; i += 1) {
+        const petal = document.createElement("span");
+        petal.className = "petal";
+        petal.style.left = `${Math.random() * 100}vw`;
+        petal.style.background = palette[Math.floor(Math.random() * palette.length)];
+        petal.style.setProperty("--time", `${3 + Math.random() * 3}s`);
+        petal.style.setProperty("--sway", `${Math.random() * 280 - 140}px`);
+        petal.style.setProperty("--spin", `${Math.random() * 900 - 450}deg`);
+        petal.style.animationDelay = `${Math.random() * .7}s`;
+        document.body.append(petal);
+        petal.addEventListener("animationend", () => petal.remove(), { once: true });
       }
     });
 
-    noteButton.addEventListener("click", () => {
-      const isOpen = noteButton.getAttribute("aria-expanded") === "true";
-      noteButton.setAttribute("aria-expanded", String(!isOpen));
-      note.setAttribute("aria-hidden", String(isOpen));
-      note.classList.toggle("is-open", !isOpen);
-      noteButton.innerHTML = isOpen
-        ? '<span aria-hidden="true">♡</span> افتحي رسالتك'
-        : '<span aria-hidden="true">♥</span> اقفلي الرسالة';
+    wishButton.addEventListener("click", () => {
+      const visible = wishButton.getAttribute("aria-expanded") === "true";
+      wishButton.setAttribute("aria-expanded", String(!visible));
+      wishCard.setAttribute("aria-hidden", String(visible));
+      wishCard.classList.toggle("is-visible", !visible);
     });
   </script>
 </body>
